@@ -1,0 +1,374 @@
+:root {
+    --bg-dark: #121212;
+    --glass-bg: rgba(30, 30, 30, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary: #4ecca3;
+    --primary-hover: #45b390;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --diff-add-bg: rgba(40, 167, 69, 0.2);
+    --diff-add-text: #a6e2b5;
+    --diff-del-bg: rgba(220, 53, 69, 0.2);
+    --diff-del-text: #f8d7da;
+    --font-ui: 'Inter', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    background-image: radial-gradient(circle at top right, rgba(78, 204, 163, 0.15), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(64, 80, 255, 0.1), transparent 40%);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    gap: 20px;
+}
+
+.glass-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.editor-container {
+    flex: 1;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: rgba(30, 30, 30, 0.4);
+
+}
+
+
+
+.dropdown {
+    background: rgba(30, 30, 30, 0.6);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: var(--font-ui);
+    outline: none;
+    cursor: pointer;
+}
+
+.dropdown option {
+    background: #1e1e1e;
+}
+
+.status-bar {
+    margin-top: 0;
+
+    padding: 8px 25px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-radius: 12px;
+    min-height: 40px;
+    justify-content: space-between;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-text {
+    font-family: var(--font-code);
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.legend-dot.add {
+    background-color: #28a745;
+}
+
+.legend-dot.del {
+    background-color: #d73a49;
+}
+
+
+.btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-ui);
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: #121212;
+}
+
+.btn.primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.toolbar-groups {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.social-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+
+.btn-pill {
+    border-radius: 50px;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: rgba(30, 30, 30, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid transparent;
+    height: auto;
+    min-width: 110px;
+    justify-content: flex-start;
+}
+
+
+.btn-pill svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-donate {
+    border-color: rgba(255, 215, 0, 0.5);
+    color: #FFD700;
+}
+
+.btn-donate:hover {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: #FFD700;
+    transform: translateX(-2px);
+    /* Move left on hover instead of up */
+}
+
+.btn-outline {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #e0e0e0;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateX(-2px);
+}
+
+
+.separator {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+.small-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.icon-btn-header {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.icon-btn-header:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.icon-btn-header.active {
+    background: var(--primary);
+    color: #121212;
+}
+
+
+.pane-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: -10px;
+
+    z-index: 1;
+}
+
+.pane-header {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 30, 30, 0.4);
+    border: 1px solid var(--glass-border);
+    border-bottom: none;
+    padding: 8px 15px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    backdrop-filter: blur(12px);
+}
+
+.pane-header.left {
+    border-top: 2px solid #d73a49;
+    /* Red for Deletion/Original */
+}
+
+.pane-header.right {
+    border-top: 2px solid #28a745;
+    /* Green for Addition/Modified */
+}
+
+.pane-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.dot.original {
+    background: #d73a49;
+}
+
+.dot.modified {
+    background: #28a745;
+}
+
+.pane-action-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-ui);
+    position: relative;
+    overflow: hidden;
+}
+
+.pane-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.pane-action-btn.copied {
+    background: rgba(40, 167, 69, 0.2);
+    border-color: #28a745;
+    color: #28a745;
+    padding-right: 12px;
+}
+
+.pane-action-btn.copied svg {
+    animation: scaleCheck 0.3s ease-in-out;
+}
+
+@keyframes scaleCheck {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pane-separator {
+    width: 2px;
+
+    background: transparent;
+}
+
+.editor-container {
+
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-radius: 4px;
+
+}
